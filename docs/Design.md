@@ -26,7 +26,7 @@ Foreground tools use Android callbacks, bounded buffers and coroutines. The fore
 
 | Capability | Evidence | Ember behavior |
 |---|---|---|
-| Android, SoC | Vivo lists Funtouch OS 14 at launch and Dimensity 7200 | APK targets API 35, requires Android 11 or newer, reports the installed OS |
+| Android, SoC | Vivo lists Funtouch OS 14 at launch and Dimensity 7200 | APK targets API 35, requires Android 9 or newer, reports the installed OS |
 | Wi-Fi | Vivo lists 2.4 and 5 GHz | Access point snapshot, channel counts, advertised security flags and connected RSSI |
 | Bluetooth | Vivo lists Bluetooth 5.3. Windows enumerated the handset as a Bluetooth device | Classic discovery and classification, BLE advertisement capture and GATT. Runtime permissions apply |
 | USB-C OTG | Vivo lists host support | Android reports USB host feature and enumerates attached VID/PID. Bridge and SDR still require physical tests |
@@ -37,7 +37,7 @@ Foreground tools use Android callbacks, bounded buffers and coroutines. The fore
 | Camera and microphone | Cameras listed. Windows registered Bluetooth hands-free audio | System camera capture for QR. Android microphone level, dBFS |
 | GPIO, LF RFID, independent Sub-GHz and IQ | Requires external hardware for this design | USB and BLE paths described in the hardware and protocol guides |
 
-The HP Victus reported an Intel Core i5-13420H, 16 GB memory, JDK 17 and Android SDK platforms 35 and 36. Windows Bluetooth names confirm enumeration only. ADB did not list a connected handset during the work. The installed Android build, permissions and actual sensor accuracy remain unmeasured. [Vivo India specifications](https://www.vivo.com/in/products/param/t3-5g) · [Android Wi-Fi scanning rules](https://developer.android.com/develop/connectivity/wifi/wifi-scan) · [Android USB Host](https://developer.android.com/develop/connectivity/usb/host)
+The vivo V2334 was exercised over USB ADB on Android 16. The APK includes ARMv7, ARM64, x86 and x86-64 native libraries. Other handset models and Android releases have not been tested on physical devices. [Vivo India specifications](https://www.vivo.com/in/products/param/t3-5g) · [Android Wi-Fi scanning rules](https://developer.android.com/develop/connectivity/wifi/wifi-scan) · [Android USB Host](https://developer.android.com/develop/connectivity/usb/host)
 
 ## Flipper Zero comparison
 

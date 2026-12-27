@@ -218,15 +218,17 @@ class MainActivity: ComponentActivity() {
                     if (active) holder.SaveableStateProvider(page) {
                         Column(Modifier.safeDrawingPadding().padding(horizontal=16.dp)) {
                             var battery by remember { mutableIntStateOf(service<BatteryManager>().getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)) }
-                            var usb by remember { mutableIntStateOf(service<UsbManager>().deviceList.size) }
+                            val usbManager = getSystemService(UsbManager::class.java)
+                            var usb by remember { mutableIntStateOf(usbManager?.deviceList?.size ?: 0) }
                             Listen(Intent.ACTION_BATTERY_CHANGED,UsbManager.ACTION_USB_DEVICE_ATTACHED,UsbManager.ACTION_USB_DEVICE_DETACHED) {
                                 battery = service<BatteryManager>().getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)
-                                usb = service<UsbManager>().deviceList.size
+                                usb = usbManager?.deviceList?.size ?: 0
                             }
                             Row(Modifier.fillMaxWidth().padding(vertical=10.dp), verticalAlignment=Alignment.CenterVertically) {
                                 Mascot()
                                 Text("  EMBER  /  LAB", Modifier.weight(1f), color=amber, fontFamily=FontFamily.Monospace)
-                                Text("USB $usb  ·  $battery%", color=mint)
+                                val batteryLabel = if (battery in 0..100) "  ·  $battery%" else ""
+                                Text("USB $usb$batteryLabel", color=mint)
                             }
                             if (page != "Dashboard") TextButton({ page = "Dashboard" }) { Text("‹   Dashboard     /     $page") }
                             Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom=24.dp), verticalArrangement=Arrangement.spacedBy(12.dp)) {
@@ -245,14 +247,16 @@ class MainActivity: ComponentActivity() {
                                 )
                                 if (page == "Dashboard") {
                                     Section("Workbench")
-                                    tools.keys.chunked(2).forEach { pair ->
+                                    val columns = if (androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp >= 600) 3 else 2
+                                    tools.keys.chunked(columns).forEach { row ->
                                         Row(horizontalArrangement=Arrangement.spacedBy(10.dp)) {
-                                            pair.forEach { label ->
+                                            row.forEach { label ->
                                                 Surface(onClick={ page=label }, modifier=Modifier.weight(1f).heightIn(min=88.dp),
                                                     shape=RoundedCornerShape(14.dp),color=slate) {
                                                     Column(Modifier.padding(14.dp)) { Section("›"); Text(label) }
                                                 }
                                             }
+                                            repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                                         }
                                     }
                                     val action = Intent("lab.ember.TOOL")

@@ -34,7 +34,7 @@ There were nine JVM tests. Android hardware, firmware flashing, radio measuremen
 | Symptom | What to check |
 |---|---|
 | ADB device list empty | Use a data cable, phone USB debugging, an unlocked screen and the authorization prompt. Check Device Manager for the ADB interface |
-| Board missing in Android | Enable OTG on the vivo if the option is present. Check host adapter and cable. Tap Refresh USB. For S3 use the USB-UART port |
+| Board missing in Android | Enable OTG if your device has a separate switch. Check host adapter and cable. Tap Refresh USB. For S3 use the USB-UART port |
 | Permission prompt completed but still disconnected | Tap Open serial again to query the Android USB permission. Android may forget permission after unplugging |
 | HELLO times out or returns gibberish | Wait for reset, use 115200, close terminal on Windows, verify firmware and port. For a blocked instrument command try disconnecting, wait for its timeout and reconnect |
 | PlatformIO upload fails | Correct board environment, COM port, data cable, closed monitor, and BOOT/EN procedure for the exact board |

@@ -2,8 +2,9 @@ package lab.ember
 import org.junit.Test
 import org.junit.Assert.*
 class RelayIntegrationTest {
-    @Test fun windowsRelay() {
-        val python=System.getenv("EMBER_PYTHON") ?: "python"
+    @Test fun localRelay() {
+        val defaultPython = if (System.getProperty("os.name").orEmpty().startsWith("Windows")) "python" else "python3"
+        val python = System.getenv("EMBER_PYTHON") ?: defaultPython
         val mock=ProcessBuilder(python,"-B","../tools/mock_relay.py").redirectErrorStream(true).start()
         try {
             val port=mock.inputStream.bufferedReader().readLine().toInt()

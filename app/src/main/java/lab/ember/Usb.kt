@@ -22,9 +22,12 @@ import android.nfc.NdefRecord
 import com.hoho.android.usbserial.driver.*
 @Composable fun Usb() {
     val ctx = LocalContext.current
-    val manager = ctx.service<UsbManager>()
+    val manager = ctx.getSystemService(UsbManager::class.java)?.takeIf {
+        ctx.packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_USB_HOST)
+    }
+    fun connectedDevices() = manager?.deviceList?.values?.toList().orEmpty()
     val scope = rememberCoroutineScope()
-    var devices by remember { mutableStateOf(manager.deviceList.values.toList()) }
+    var devices by remember { mutableStateOf(connectedDevices()) }
     var port by remember { mutableStateOf<UsbSerialPort?>(null) }
     var status by remember { mutableStateOf("Disconnected") }
     var baud by rememberSaveable { mutableStateOf("115200") }
@@ -57,7 +60,7 @@ import com.hoho.android.usbserial.driver.*
     }
     DisposableEffect(Unit) { onDispose { close("Closed") } }
     Listen(UsbManager.ACTION_USB_DEVICE_ATTACHED,UsbManager.ACTION_USB_DEVICE_DETACHED) {
-        devices=manager.deviceList.values.toList()
+        devices=connectedDevices()
         if (port?.device !in devices) close("Disconnected")
     }
     fun send(text: String) {
@@ -164,8 +167,9 @@ import com.hoho.android.usbserial.driver.*
     Text(status,color=mint)
     if (port==null) {
         Field("Baud · Ember uses 115200",baud) { baud=it.take(7) }
-        Action("Refresh USB") { devices=manager.deviceList.values.toList() }
-        if (devices.isEmpty()) Text("No USB devices enumerated")
+        Action("Refresh USB", manager != null) { devices=connectedDevices() }
+        if (manager == null) Text("USB host is unavailable on this device.")
+        else if (devices.isEmpty()) Text("No USB devices enumerated")
         var demo by remember { mutableStateOf(false) }
         Action(if (demo) "End simulation" else "Simulate ADC input") { demo=!demo }
         if (demo) {
@@ -179,7 +183,7 @@ import com.hoho.android.usbserial.driver.*
             }
             Plot(synthetic,"SIMULATION · generated ADC mV")
         }
-        devices.forEach { device ->
+        if (manager != null) devices.forEach { device ->
             Panel {
                 Section("%04X : %04X".format(device.vendorId,device.productId))
                 Text("${device.productName} · class ${device.deviceClass} · ${device.interfaceCount} interfaces")

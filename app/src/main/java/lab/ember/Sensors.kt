@@ -15,6 +15,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.core.location.LocationListenerCompat
 import kotlinx.coroutines.*
 import android.Manifest.permission.*
 import android.hardware.*
@@ -80,9 +81,11 @@ import kotlin.math.*
     if (mode == "GNSS") Permit(ACCESS_COARSE_LOCATION,ACCESS_FINE_LOCATION) {
         DisposableEffect(Unit) {
             val gps = ctx.service<LocationManager>()
-            val listener = LocationListener {
-                status = "Lat ${it.latitude}   Lon ${it.longitude}   ±${it.accuracy} m"
-                add(it.elapsedRealtimeNanos,listOf(it.accuracy,it.latitude.toFloat(),it.longitude.toFloat()))
+            val listener = object : LocationListenerCompat {
+                override fun onLocationChanged(location: Location) {
+                    status = "Lat ${location.latitude}   Lon ${location.longitude}   ±${location.accuracy} m"
+                    add(location.elapsedRealtimeNanos,listOf(location.accuracy,location.latitude.toFloat(),location.longitude.toFloat()))
+                }
             }
             runCatching {
                 check(gps.isProviderEnabled(LocationManager.GPS_PROVIDER)) { "Enable GPS" }
@@ -92,7 +95,9 @@ import kotlin.math.*
             onDispose { gps.removeUpdates(listener) }
         }
     }
-    if (mode == "Mic level") Permit(RECORD_AUDIO) {
+    if (mode == "Mic level" && !ctx.packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_MICROPHONE)) {
+        Text("This device has no microphone.")
+    } else if (mode == "Mic level") Permit(RECORD_AUDIO) {
         LaunchedEffect(Unit) {
             try {
                 withContext(Dispatchers.IO) {

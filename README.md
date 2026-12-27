@@ -1,10 +1,10 @@
 # Ember Lab
 
-An Android 11+ field notebook and electronics workbench for the vivo T3 5G. Version 0.1 is a debug build for bench validation. Android, DevKit and S3 builds were cross-compiled on Windows. A phone, serial board, radios and tags were unavailable for physical tests.
+Ember Lab is a field notebook and electronics workbench for Android 9 and newer. One debug APK includes ARM and x86 builds in 32-bit and 64-bit variants. The dashboard adapts to phone and tablet widths. Features such as NFC, Bluetooth, GNSS, infrared and USB host depend on the device and its permissions. The vivo T3 5G running Android 16 is the physical test device.
 
 ## Start with the phone
 
-Install the accompanying Ember-debug.apk on the phone or build it below. Open **Device health** and save a snapshot. Compare it with [the compatibility report](docs/Design.md). Open **Sensors → Vibration**, then set the phone on a table and compare the RMS with a gentle tap. Try **SDR receiver → Simulation** for a generated moving tone and **USB & ESP32 → Simulate ADC input** for a generated waveform. Both use explicit simulation labels. Open **Experiments** to view, export or delete saved results.
+Install Ember-debug.apk or build it below. Open **Device health** to check the features your device reports. See [the compatibility report](docs/Design.md) for an example. Open **Sensors → Vibration**, then set the phone on a table and compare the RMS with a gentle tap. Try **SDR receiver → Simulation** for a generated moving tone and **USB & ESP32 → Simulate ADC input** for a generated waveform. Open **Experiments** to view, export or delete saved results.
 
 Scroll horizontally for more actions in a row. Use Back to close a tool. Switching away releases foreground instruments, including the serial connection, and can discard live readings. Save first. Only the explicit Save action adds a snapshot to SQLite. Saved items can include tag identifiers, precise location, network names, device addresses and serial text. IR presets use private preferences. IQ recording uses a single temporary file that is replaced on the next capture.
 
@@ -18,7 +18,9 @@ $env:ANDROID_HOME = "$env:USERPROFILE\Android\Sdk"
 .\gradlew.bat testDebugUnitTest lintDebug assembleDebug
 ```
 
-The output is `app\build\outputs\apk\debug\app-debug.apk`. For USB installation, enable Developer options and USB debugging on the phone, connect a data cable to your HP Victus and authorize the computer. Use a single connected device.
+On macOS or Linux, set `ANDROID_HOME` to the SDK installed by Android Studio and run `./gradlew testDebugUnitTest lintDebug assembleDebug`. Install Python 3.11 and set `EMBER_PYTHON` if it is unavailable as `python3`.
+
+The output is `app/build/outputs/apk/debug/app-debug.apk`. For USB installation, enable Developer options and USB debugging on the Android device, use a data cable and authorize the computer. Use a single connected device.
 
 ```powershell
 & "$env:ANDROID_HOME\platform-tools\adb.exe" devices -l
@@ -40,7 +42,7 @@ python -m venv ..\ember-pio
 ..\ember-pio\Scripts\python.exe tools\bench.py COM5
 ```
 
-Replace COM5 with the listed board port. For ESP32-S3-DevKitC-1 use `-e s3`. Close any serial monitor before testing. Unplug the board from Windows, enable OTG on the vivo if available, and connect the USB data cable through the adapter. In **USB & ESP32**, choose the matching VID/PID, open serial, grant permission, then open again and tap **Identify Ember** after boot. The board menu appears after a compatible response. See [commands and limits](docs/Protocol.md). Generic USB serial starts without an automatic probe.
+Replace COM5 with the listed board port. For ESP32-S3-DevKitC-1 use `-e s3`. Close any serial monitor before testing. Disconnect the board from the computer, enable OTG if your Android device has a separate switch, and connect the USB data cable through the adapter. In **USB & ESP32**, choose the matching VID/PID, open serial, grant permission, then open again and tap **Identify Ember** after boot. The board menu appears after a compatible response. See [commands and limits](docs/Protocol.md). Generic USB serial starts without an automatic probe.
 
 ## Optional AI on a selected snapshot
 

@@ -29,7 +29,7 @@ Planning allowances in INR for one module each, excluding shipping. Prices vary 
 Use printed GPIO numbers. Confirm the pinout of the exact board revision before wiring. Power down before rewiring, connect grounds first and use a single power source for each rail. The diagrams assume 3.3 V logic throughout. Keep breadboard wiring short. Use isolated, current-limited low-voltage sources. Keep live mains, vehicle circuits and energized unknown signals away from the bench.
 
 ```text
-vivo T3 USB-C ─ OTG host ─ USB data cable ─┬─ DevKit USB-UART ─ UART0 ─ ESP32
+Android USB-C ─ OTG host ─ USB data cable ─┬─ DevKit USB-UART ─ UART0 ─ ESP32
                                           ├─ S3 USB-UART ───── UART0 ─ ESP32-S3
                                           ├─ CP2102 / CH340 ── TTL target
                                           └─ RTL-SDR + antenna ─ Android IQ driver
