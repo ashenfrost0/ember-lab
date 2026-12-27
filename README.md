@@ -2,9 +2,17 @@
 
 Ember Lab is a field notebook and electronics workbench for Android 9 and newer. One debug APK includes ARM and x86 builds in 32-bit and 64-bit variants. The dashboard adapts to phone and tablet widths. Features such as NFC, Bluetooth, GNSS, infrared and USB host depend on the device and its permissions. The vivo T3 5G running Android 16 is the physical test device.
 
+## Download and install
+
+1. On a device running Android 9 or newer, [download the universal APK for Ember Lab 0.2](https://github.com/ashenfrost0/ember-lab/releases/download/v0.2/Ember-Lab-v0.2-universal.apk).
+2. Open the downloaded APK from your browser's download list or your Files app.
+3. If Android asks, allow that app to install unknown apps. Return to the installer and tap **Install**, then **Open**.
+
+You can also find the APK and its SHA-256 checksum on the [GitHub release page](https://github.com/ashenfrost0/ember-lab/releases/tag/v0.2).
+
 ## Start with the phone
 
-Install Ember-debug.apk or build it below. Open **Device health** to check the features your device reports. See [the compatibility report](docs/Design.md) for an example. Open **Sensors → Vibration**, then set the phone on a table and compare the RMS with a gentle tap. Try **SDR receiver → Simulation** for a generated moving tone and **USB & ESP32 → Simulate ADC input** for a generated waveform. Open **Experiments** to view, export or delete saved results.
+Open **Device health** to check the features your device reports. See [the compatibility report](docs/Design.md) for an example. Open **Sensors → Vibration**, then set the phone on a table and compare the RMS with a gentle tap. Try **SDR receiver → Simulation** for a generated moving tone and **USB & ESP32 → Simulate ADC input** for a generated waveform. Open **Experiments** to view, export or delete saved results.
 
 Scroll horizontally for more actions in a row. Use Back to close a tool. Switching away releases foreground instruments, including the serial connection, and can discard live readings. Save first. Only the explicit Save action adds a snapshot to SQLite. Saved items can include tag identifiers, precise location, network names, device addresses and serial text. IR presets use private preferences. IQ recording uses a single temporary file that is replaced on the next capture.
 
