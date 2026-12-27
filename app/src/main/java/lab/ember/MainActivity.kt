@@ -243,6 +243,7 @@ class MainActivity: ComponentActivity() {
                                     "NFC & RFID" to { Tags() },
                                     "Infrared" to { Infrared() },
                                     "SDR receiver" to { Radio() },
+                                    "Vending demo" to { VendingDemo() },
                                     "Experiments" to { History() }
                                 )
                                 if (page == "Dashboard") {

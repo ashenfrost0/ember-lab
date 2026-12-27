@@ -4,11 +4,20 @@ Ember Lab is a field notebook and electronics workbench for Android 9 and newer.
 
 ## Download and install
 
-1. On a device running Android 9 or newer, [download the universal APK for Ember Lab 0.2](https://github.com/ashenfrost0/ember-lab/releases/download/v0.2/Ember-Lab-v0.2-universal.apk).
+1. On a device running Android 9 or newer, [download the universal APK for Ember Lab 0.3](https://github.com/ashenfrost0/ember-lab/releases/download/v0.3/Ember-Lab-v0.3-universal.apk).
 2. Open the downloaded APK from your browser's download list or your Files app.
 3. If Android asks, allow that app to install unknown apps. Return to the installer and tap **Install**, then **Open**.
 
-You can also find the APK and its SHA-256 checksum on the [GitHub release page](https://github.com/ashenfrost0/ember-lab/releases/tag/v0.2).
+You can also find the APK and its SHA-256 checksum on the [GitHub release page](https://github.com/ashenfrost0/ember-lab/releases/tag/v0.3).
+
+## Vending demo
+
+Open **Vending demo** from the dashboard. This offline simulator uses a fictional machine and simulated payment approvals.
+
+1. Tap **Show faulty example** to display a scripted dispense with no approved payment.
+2. Tap **Attempt dispense** to see the protected model reject an unpaid request.
+3. Tap **Simulate payment approval**, then **Attempt dispense** twice. The first attempt releases one simulated item. The repeat is blocked because the approval was already used.
+4. Tap **Reset demo** before the next walkthrough.
 
 ## Start with the phone
 
